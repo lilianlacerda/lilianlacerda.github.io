@@ -1,12 +1,13 @@
-import Home from "./pages/Home/Home"
+import NavBar from "./components/navBar/NavBar";
+import Home from "./pages/home/Home";
 
-const App = () => {
-
+function App() {
   return (
     <>
-     <Home/>
+      <NavBar />
+      <Home />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
