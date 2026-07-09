@@ -31,7 +31,7 @@ const HandleRedirect = (): void => {
   const link = document.createElement("a");
 
   link.href =
-    "https://drive.google.com/file/d/1NxBhA5XAec6C0NjQ6jZtHHzt-dPxce0b/view?usp=sharing";
+    "https://drive.google.com/file/d/1ldxDz3fR9bDDYMsW31K6jjjZ7R-9jm9a/view?usp=sharing";
 
   link.target = "_blank";
 
