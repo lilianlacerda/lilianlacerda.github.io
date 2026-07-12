@@ -1,65 +1,41 @@
-import { Grid, styled, Typography } from "@mui/material";
+function AnimatedSubTitle() {
+  return (
+    <div className="flex items-center justify-center md:justify-start gap-2 h-12 text-zinc-100 font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight">
+      {/* Texto Estático */}
+      <span>Building</span>
 
-const rollAnimation = `
-  @keyframes roll {
-    0% { font-size:0px; opacity:0; margin-left:-30px; margin-top:0px; transform: rotate(-25deg); }
-    3% { opacity:1; transform: rotate(0deg); }
-    5% { font-size:inherit; opacity:1; margin-left:0px; margin-top:0px; }
-    20% { font-size:inherit; opacity:1; margin-left:0px; margin-top:0px; transform: rotate(0deg); }
-    27% { font-size:0px; opacity:0; margin-left:20px; margin-top:0; }
-    100% { font-size:0px; opacity:0; margin-left:-30px; margin-top:0px; transform: rotate(15deg); }
-  }
-`;
+      {/* Container dos textos que caem (Substitui o DroppingTexts) */}
+      <div className="relative inline-block text-left h-full w-[160px] sm:w-[200px] vertical-baseline">
+        <div
+          className="absolute font-light text-0 opacity-0 -ml-[30px] animate-roll"
+          style={{ animationDelay: "0s" }}
+        >
+          Frontend
+        </div>
 
-const DroppingTexts = styled(Grid)(() =>({
-    display: 'inline-block',
-    width: '180px',
-    textAlign: 'left',
-    height: '36px',
-    verticalAlign: '-2px',
-    '& div': {
-    fontSize: '0px',
-    opacity: 0,
-    marginLeft: '-30px',
-    position: 'absolute',
-    fontWeight: 300,
-    [rollAnimation]: '',
-  },
-  '& div:nth-of-type(1)': { animation: 'roll 5s linear infinite 0s' },
-  '& div:nth-of-type(2)': { animation: 'roll 5s linear infinite 1s' },
-  '& div:nth-of-type(3)': { animation: 'roll 5s linear infinite 2s' },
-  '& div:nth-of-type(4)': { animation: 'roll 5s linear infinite 3s' },
-}));
+        <div
+          className="absolute font-light text-0 opacity-0 -ml-[30px] animate-roll"
+          style={{ animationDelay: "2s" }}
+        >
+          Backend
+        </div>
 
-const AnimatedSubTitle = () => {
-    return(
-        <>
-            <Grid container spacing={{xs:0}}>
-                <Grid size={{xs: 6, md: 8}}>
-                    <Typography color="primary.contrastText" variant="h2" textAlign="center">Building</Typography>
-                </Grid>
-                <Grid size={{xs: 6, md: 4}} marginLeft={{md:"-90px"}}>
-                    <DroppingTexts>
-                    <div>
-                        <Typography color="primary.contrastText" variant="h2">Frontend</Typography>
-                    </div>
-                    <div>
-                        <Typography color="primary.contrastText" variant="h2">Backend</Typography>
-                    </div>
-                    <div>
-                        <Typography color="primary.contrastText" variant="h2">Databases</Typography>
-                    </div>
-                    <div>
-                        <Typography color="#F4511E" variant="h2">Solutions!</Typography>
-                    </div>
-                    </DroppingTexts>
-                </Grid>
+        <div
+          className="absolute font-light text-0 opacity-0 -ml-[30px] animate-roll"
+          style={{ animationDelay: "4s" }}
+        >
+          Databases
+        </div>
 
-            </Grid>
-
-        </>
-
-    )
+        <div
+          className="absolute font-light text-0 opacity-0 -ml-[30px] animate-roll text-pumpkin-spice-500"
+          style={{ animationDelay: "6s" }}
+        >
+          Solutions!
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default AnimatedSubTitle;
