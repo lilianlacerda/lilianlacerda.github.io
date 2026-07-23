@@ -12,7 +12,7 @@ interface Repository {
   description: string;
   html_url: string;
   homepage: string;
-  language: string;
+  topics: string[];
   stargazers_count: number;
   forks_count: number;
 }
@@ -30,7 +30,7 @@ function Projects() {
     )
       .then((response) => response.json())
       .then((data: Repository[]) => {
-        // MÁGICA DO FILTRO: Só entram projetos que você deu estrela (stargazers_count > 0)
+        // Só entram projetos que você deu estrela (stargazers_count > 0)
         const filtered = data.filter((repo) => repo.stargazers_count > 0);
         setProjects(filtered);
         setLoading(false);
@@ -97,10 +97,17 @@ function Projects() {
                     {/* Tags e Métricas do GitHub */}
                     <div className="flex items-center justify-between border-t border-zinc-800/60 pt-4">
                       {/* Tag de Linguagem Principal */}
-                      {project.language && (
-                        <span className="text-xs font-semibold bg-pumpkin-spice-500/10 text-pumpkin-spice-400 px-2.5 py-1 rounded-md">
-                          {project.language}
-                        </span>
+                      {project.topics?.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.topics.slice(0, 3).map((topic, index) => (
+                            <span
+                              key={index}
+                              className="text-xs font-semibold bg-pumpkin-spice-500/10 text-pumpkin-spice-400 px-2.5 py-1 rounded-md"
+                            >
+                              {topic.toUpperCase()}
+                            </span>
+                          ))}
+                        </div>
                       )}
 
                       {/* Mini Stats (Stars e Forks) */}
