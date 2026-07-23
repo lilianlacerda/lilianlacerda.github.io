@@ -19,7 +19,7 @@ function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <a
-              href=""
+              href="https://github.com/lilianlacerda"
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-400 hover:text-pumpkin-spice-500 transition-colors cursor-pointer p-1"
@@ -28,7 +28,7 @@ function Footer() {
               <GithubLogoIcon size={22} />
             </a>
             <a
-              href=""
+              href="https://www.linkedin.com/in/lilianraianylacerda/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-400 hover:text-pumpkin-spice-500 transition-colors cursor-pointer p-1"
@@ -37,7 +37,7 @@ function Footer() {
               <LinkedinLogoIcon size={22} />
             </a>
             <a
-              href=""
+              href="mailto:lilianraiany@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-400 hover:text-pumpkin-spice-500 transition-colors cursor-pointer p-1"
