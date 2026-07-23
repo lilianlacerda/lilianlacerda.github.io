@@ -99,12 +99,12 @@ function Projects() {
                       {/* Tag de Linguagem Principal */}
                       {project.topics?.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
-                          {project.topics.slice(0, 3).map((topic, index) => (
+                          {project.topics.slice(0, 6).map((topic, index) => (
                             <span
                               key={index}
                               className="text-xs font-semibold bg-pumpkin-spice-500/10 text-pumpkin-spice-400 px-2.5 py-1 rounded-md"
                             >
-                              {topic.toUpperCase()}
+                              {topic}
                             </span>
                           ))}
                         </div>
