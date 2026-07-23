@@ -1,3 +1,4 @@
+import { ToastContainer } from "react-toastify";
 import Footer from "./components/footer/Footer";
 import NavBar from "./components/navBar/NavBar";
 import About from "./pages/about/About";
@@ -8,6 +9,7 @@ import Projects from "./pages/projects/Projects";
 function App() {
   return (
     <>
+      <ToastContainer />
       <NavBar />
       <Home />
       <About />
